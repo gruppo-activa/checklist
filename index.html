@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d4f9c">
+<title>Checklist offerte – Gruppo Activa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#14181f,#e8edf5);--mut:light-dark(#5b6472,#9aa6b8);--line:light-dark(#d4dae3,#2a3445);--soft:light-dark(#f2f5f9,#161f2e);--blu:#1d4f9c;--blu2:light-dark(#1d4f9c,#7fa8e8);--ver:#7cb82f;--red:light-dark(#c62828,#ff7a7a);--ok:light-dark(#1a7f37,#6fd18a);--warn:light-dark(#9a6700,#f0c060)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--blu);color:#fff;padding:14px 0 0}
+.top{display:flex;align-items:center;gap:12px}
+.logo{background:#fff;border-radius:8px;padding:4px 8px;height:38px;display:flex;align-items:center}
+.logo img{height:26px;display:block}
+header h1{font-size:20px;font-weight:800}
+header small{display:block;opacity:.8;font-size:13px}
+nav{display:flex;gap:4px;margin-top:10px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+nav .n{background:var(--ver);color:#10220a;border-radius:20px;padding:0 7px;font-size:12px;margin-left:5px}
+
+main{padding:18px 0 40px}
+.avviso{border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.avviso.warn{background:color-mix(in srgb,var(--warn) 18%,var(--bg));color:var(--ink)}
+.avviso.ok{background:color-mix(in srgb,var(--ver) 22%,var(--bg))}
+.avviso.err{border:2px solid var(--red);color:var(--red)}
+.avviso ul{margin:6px 0 0;padding-left:20px}
+fieldset{border:0;margin:0 0 24px;padding:0}
+legend{font-weight:800;font-size:19px;margin-bottom:10px;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 16px}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=email],input[type=date],input[type=tel],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--blu2) 45%,transparent);outline-offset:1px;border-color:var(--blu2)}
+.hint{font-size:13px;color:var(--mut);margin-top:3px}
+.svc{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px;border-left:6px solid var(--blu)}
+.svc.opt{border-left-color:var(--ver)}
+.svc h3{font-size:17px;margin-bottom:10px}
+.att{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 16px}
+.chk{display:flex;align-items:center;gap:10px}
+.chk input[type=checkbox]{width:24px;height:24px;accent-color:var(--blu);flex:none}
+.chk label{margin:0;color:var(--ink);font-weight:400;flex:1}
+.chk input.q{width:78px;flex:none}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--blu);border-color:var(--blu);color:#fff;flex:1 1 200px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.card{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.card h3{font-size:17px}
+.meta{color:var(--mut);font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.b-ok{background:color-mix(in srgb,var(--ver) 30%,transparent)}
+.b-coda{background:color-mix(in srgb,var(--warn) 30%,transparent)}
+.b-err{background:color-mix(in srgb,var(--red) 22%,transparent)}
+.imp{font-weight:800;color:var(--blu2);text-align:right;white-space:nowrap}
+.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.empty{padding:40px 0;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="logo"><img src="logo.png" alt="Gruppo Activa"></div>
+   <div><h1>Checklist offerte</h1><small>MR-07-07 · invio a <span id="uff"></span></small></div></div>
+  <nav><a href="#nuova" id="tab-nuova">Nuova</a><a href="#storico" id="tab-storico">Le mie checklist<span class="n" id="cnt" hidden></span></a></nav>
+ </div>
+</header>
+
+<main class="wrap">
+<section id="v-nuova">
+ <div class="avviso warn" id="cfg-warn" hidden>App non ancora configurata: manca il link dello script di invio (config.js). Puoi compilare e salvare, l’invio si attiva dopo la configurazione.</div>
+ <div class="avviso ok" id="da-copia" hidden>Nuova checklist creata partendo da una precedente: controlla i dati prima di inviare.</div>
+ <div class="avviso err" id="errori" hidden><strong>Completa questi campi prima di inviare:</strong><ul id="errori-l"></ul></div>
+ <form id="f" novalidate>
+  <fieldset>
+   <legend>Offerta</legend>
+   <div class="grid">
+    <div><label for="referente_activa">Il tuo nome (capo area) *</label><input type="text" id="referente_activa" autocomplete="name"></div>
+    <div><label for="mia_email">La tua email</label><input type="email" id="mia_email" autocomplete="email" inputmode="email"><div class="hint">Ricevi una copia di ogni checklist inviata</div></div>
+    <div><label for="data">Data</label><input type="date" id="data"></div>
+    <div><label for="tipo_servizio">Tipo di servizio *</label>
+     <select id="tipo_servizio"><option value="">Scegliere…</option><option>Ordinario</option><option>Straordinario</option></select></div>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend>Dati del cliente</legend>
+   <div class="grid">
+    <div class="full"><label for="cli_ragione_sociale">Ragione sociale *</label><input type="text" id="cli_ragione_sociale"></div>
+    <div class="full"><label for="cli_indirizzo">Indirizzo</label><input type="text" id="cli_indirizzo"></div>
+    <div><label for="cli_piva">P.IVA / Codice fiscale</label><input type="text" id="cli_piva"></div>
+    <div><label for="cli_sdi">Codice SDI</label><input type="text" id="cli_sdi"></div>
+    <div><label for="cli_referente">Referente del cliente</label><input type="text" id="cli_referente"></div>
+    <div><label for="cli_telefono">Telefono referente</label><input type="tel" id="cli_telefono"></div>
+    <div class="full"><label for="cli_email">E-mail referente</label><input type="email" id="cli_email" inputmode="email"></div>
+    <div class="full"><label for="cli_cantiere">Indirizzo cantiere</label><input type="text" id="cli_cantiere"><div class="hint">Vuoto = uguale all’indirizzo del cliente</div></div>
+   </div>
+  </fieldset>
+
+  <fieldset>
+   <legend>Dati sul servizio</legend>
+   <div id="svc-box"></div>
+   <button class="btn" type="button" id="add-svc">+ Aggiungi un altro servizio</button>
+  </fieldset>
+
+  <fieldset>
+   <legend>Dati operativi <span style="font-weight:400;font-size:14px;color:var(--mut)">uso interno</span></legend>
+   <div class="grid">
+    <div><label for="op_addetti">N. addetti</label><input type="text" id="op_addetti" inputmode="numeric"></div>
+    <div><label for="op_ore">N. ore</label><input type="text" id="op_ore"></div>
+    <div><label for="op_giorni">N. giorni di intervento</label><input type="text" id="op_giorni"></div>
+   </div>
+   <h3 style="font-size:16px;margin:18px 0 10px">Attrezzature</h3>
+   <div class="att" id="att"></div>
+   <div class="grid" style="margin-top:14px">
+    <div><label for="op_piattaforma">Piattaforma aerea – costo €/giorno</label><input type="text" id="op_piattaforma" inputmode="decimal"></div>
+    <div><label for="op_prodotti">Prodotti</label><input type="text" id="op_prodotti"></div>
+    <div><label for="op_ore_viaggio">N. ore viaggio</label><input type="text" id="op_ore_viaggio" placeholder="es. 2 addetti x 3 ore"></div>
+    <div><label for="op_tariffa_viaggio">Tariffa ore viaggio €/h</label><input type="text" id="op_tariffa_viaggio" inputmode="decimal"><div class="hint">Vuoto = tariffa oraria del servizio. Se indicata, compare nell’offerta straordinaria.</div></div>
+    <div class="full"><label for="op_accordi">Eventuali accordi con il cliente</label><textarea id="op_accordi" style="min-height:90px"></textarea></div>
+   </div>
+  </fieldset>
+
+  <div class="bar">
+   <button class="btn pri" type="submit" id="invia">Invia all’ufficio</button>
+   <button class="btn" type="button" id="svuota">Nuova vuota</button>
+  </div>
+  <div class="avviso" id="msg" role="status" hidden></div>
+ </form>
+</section>
+
+<section id="v-storico" hidden>
+ <p class="meta">Le checklist restano salvate su questo dispositivo. Quelle “in attesa” partono da sole appena c’è connessione.</p>
+ <div id="lista"></div>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+const CFG=window.CONFIG||{};
+const TIPOLOGIE=['Pulizia','Sanificazione','Manutenzione del verde','Facchinaggio','Gestione del traffico stradale','Disinfestazione','Pulizia pannelli fotovoltaici','Altro'];
+const ATT=[['carrelli','Carrelli'],['monospazzola','Monospazzola'],['aspirapolvere','Aspirapolvere'],['aspiraliquidi','Aspiraliquidi'],['lavasciuga','Lavasciuga']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const configurato=()=>/^https:\/\/script\.google(usercontent)?\.com\//.test(CFG.endpoint||'');
+
+$('uff').textContent=CFG.ufficio||'ufficio';
+$('cfg-warn').hidden=configurato();
+
+// --- costruzione campi
+$('svc-box').innerHTML=[[1,'Servizio principale *',''],[2,'Altro servizio','opt']].map(([n,t,c])=>`
+<div class="svc ${c}" id="box-svc${n}" ${n===2?'hidden':''}><h3>${t}${n===2?' <button class="btn sm" type="button" id="rem-svc" style="float:right">Rimuovi</button>':''}</h3><div class="grid">
+ <div><label for="svc${n}_tipo">Tipologia</label><select id="svc${n}_tipo"><option value="">Scegliere…</option>${TIPOLOGIE.map(x=>`<option>${x}</option>`).join('')}</select></div>
+ <div id="w-svc${n}_nome" hidden><label for="svc${n}_nome">Nome del servizio (Altro)</label><input type="text" id="svc${n}_nome"></div>
+ <div class="full"><label for="svc${n}_desc">Descrizione: un’attività per riga</label><textarea id="svc${n}_desc" placeholder="Pulizia della cappa centrale.&#10;Pulizia della cappa laterale.&#10;…"></textarea></div>
+ <div><label for="svc${n}_mod">Corrispettivo</label><select id="svc${n}_mod"><option value="">Scegliere…</option><option>A corpo</option><option>Orario per operatore</option><option>Mensile</option></select></div>
+ <div><label for="svc${n}_imp">Importo € (IVA esclusa)</label><input type="text" id="svc${n}_imp" inputmode="decimal" placeholder="es. 2247,00"></div>
+ <div class="full"><label for="svc${n}_freq">Frequenza (solo ordinario)</label><input type="text" id="svc${n}_freq" placeholder="es. 3 volte a settimana (lun-mer-ven)"></div>
+</div></div>`).join('');
+$('att').innerHTML=ATT.map(([k,l])=>`<div class="chk"><input type="checkbox" id="att_${k}"><label for="att_${k}">${l}</label><input class="q" type="text" id="att_${k}_n" inputmode="numeric" placeholder="N." aria-label="Quantità ${l}"></div>`).join('')+
+ `<div class="chk"><input type="checkbox" id="att_altro"><label for="att_altro">Altro</label><input type="text" id="att_altro_desc" placeholder="specificare" aria-label="Altre attrezzature" style="flex:2"></div>`;
+
+const fields=[...document.querySelectorAll('#f input,#f select,#f textarea')];
+const svc2Usato=c=>!!(c.svc2_tipo||c.svc2_nome||c.svc2_desc||c.svc2_imp);
+function aggiornaVista(){[1,2].forEach(n=>$('w-svc'+n+'_nome').hidden=$('svc'+n+'_tipo').value!=='Altro');$('add-svc').hidden=!$('box-svc2').hidden}
+document.addEventListener('change',aggiornaVista);
+$('add-svc').onclick=()=>{$('box-svc2').hidden=false;aggiornaVista();$('svc2_tipo').focus()};
+$('rem-svc').onclick=()=>{['tipo','nome','desc','mod','imp','freq'].forEach(k=>$('svc2_'+k).value='');$('box-svc2').hidden=true;aggiornaVista();salvaBozza()};
+
+const isoToIt=v=>v?v.split('-').reverse().join('/'):'';
+const itToIso=v=>{const m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(v||'');return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+const oggi=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function leggi(){const c={};for(const e of fields){if(e.id==='mia_email')continue;c[e.id]=e.type==='checkbox'?e.checked:(e.id==='data'?isoToIt(e.value):e.value.trim())}return c}
+function scrivi(c){for(const e of fields){if(e.id==='mia_email')continue;const v=c[e.id];if(e.type==='checkbox')e.checked=!!v;else e.value=e.id==='data'?itToIso(v):(v??'')}$('box-svc2').hidden=!svc2Usato(c);aggiornaVista()}
+
+const parseImp=s=>{s=(s||'').replace(/[€\s]/g,'');if(!s)return null;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else if(s.includes(','))s=s.replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const v=Number(s);return isFinite(v)&&v>0?v:null};
+const euro=v=>{if(!v)return '';const[i,d]=v.toFixed(2).split('.');return '€ '+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d};
+function controlla(c){
+ const e=[],tipo=c.tipo_servizio;
+ if(!c.referente_activa)e.push('Il tuo nome');
+ if(!tipo)e.push('Tipo di servizio (Ordinario / Straordinario)');
+ if(!c.cli_ragione_sociale)e.push('Ragione sociale del cliente');
+ for(const n of [1,2]){
+  const nome=n===1?'Servizio principale':'Altro servizio';
+  if(n===2&&!svc2Usato(c))continue;
+  if(!c[`svc${n}_tipo`])e.push(nome+': tipologia');
+  if(c[`svc${n}_tipo`]==='Altro'&&!c[`svc${n}_nome`])e.push(nome+': nome del servizio');
+  if(parseImp(c[`svc${n}_imp`])==null)e.push(nome+': importo (es. 2247,00)');
+  if(tipo==='Straordinario'&&!c[`svc${n}_mod`])e.push(nome+': modalità del corrispettivo');
+ }
+ if(c.op_tariffa_viaggio&&parseImp(c.op_tariffa_viaggio)==null)e.push('Tariffa ore viaggio: importo non valido');
+ return e;
+}
+
+// --- profilo e bozza
+const profilo=store.get('cl-profilo',{});
+const BOZZA='cl-bozza';
+function salvaBozza(){store.set(BOZZA,leggi())}
+let tb;$('f').addEventListener('input',e=>{if(e.target.id==='mia_email'||e.target.id==='referente_activa'){store.set('cl-profilo',{nome:$('referente_activa').value.trim(),email:$('mia_email').value.trim()})}clearTimeout(tb);tb=setTimeout(salvaBozza,300)});
+function nuova(c){scrivi(c||{});if(!$('data').value||!c)$('data').value=oggi();const p=store.get('cl-profilo',{});if(p.nome)$('referente_activa').value=p.nome;$('mia_email').value=p.email||'';$('errori').hidden=true;$('da-copia').hidden=true;salvaBozza()}
+const b=store.get(BOZZA,null);
+if(b)scrivi(b);
+if(!$('data').value)$('data').value=oggi();
+if(!$('referente_activa').value&&profilo.nome)$('referente_activa').value=profilo.nome;
+$('mia_email').value=profilo.email||'';
+aggiornaVista();
+$('svuota').onclick=()=>{nuova();mostra('')};
+
+// --- messaggi
+function mostra(t,k){const m=$('msg');m.hidden=!t;m.className='avviso '+(k||'');m.textContent=t;if(t)m.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+// --- storico e invio
+let storico=store.get('cl-storico',[]);
+const salvaStorico=()=>store.set('cl-storico',storico);
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+async function spedisci(r){
+ if(!configurato())throw {tipo:'config'};
+ if(!navigator.onLine)throw {tipo:'rete'};
+ let res;
+ try{
+  res=await fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({chiave:CFG.chiave,id:r.id,formato:'checklist-offerte-v1',campi:r.campi,mittente:r.mittente,creato:r.creato})});
+ }catch{throw {tipo:'rete'}}
+ let j=null;try{j=await res.json()}catch{}
+ if(!res.ok||!j||!j.ok)throw {tipo:'server',msg:j&&j.errore||('risposta '+res.status)};
+}
+
+async function prova(r){
+ try{await spedisci(r);r.stato='inviata';r.inviato=Date.now();r.errore=''}
+ catch(e){r.stato=e.tipo==='server'?'errore':'coda';r.errore=e.tipo==='server'?e.msg:(e.tipo==='config'?'app non configurata':'nessuna connessione')}
+ salvaStorico();disegna();return r.stato;
+}
+
+let inCorso=false;
+async function svuotaCoda(){
+ if(inCorso||!navigator.onLine||!configurato())return;inCorso=true;
+ try{for(const r of storico.filter(x=>x.stato==='coda'))await prova(r)}finally{inCorso=false}
+}
+addEventListener('online',svuotaCoda);
+setInterval(svuotaCoda,60000);
+
+$('f').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const c=leggi(),e=controlla(c);
+ if(e.length){$('errori-l').innerHTML=e.map(x=>`<li>${esc(x)}</li>`).join('');$('errori').hidden=false;$('errori').scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('errori').hidden=true;
+ const s1=c.svc1_tipo==='Altro'?c.svc1_nome:c.svc1_tipo;
+ const r={id:nid(),creato:Date.now(),campi:c,mittente:{nome:c.referente_activa,email:$('mia_email').value.trim()},
+  cliente:c.cli_ragione_sociale,tipo:c.tipo_servizio,servizio:s1+(svc2Usato(c)?' + altro':''),importo:(parseImp(c.svc1_imp)||0)+(parseImp(c.svc2_imp)||0),stato:'coda'};
+ storico.unshift(r);salvaStorico();
+ $('invia').disabled=true;mostra('Invio in corso…');
+ const st=await prova(r);
+ $('invia').disabled=false;
+ if(st==='inviata'){nuova();mostra(`Checklist “${r.cliente}” inviata a ${CFG.ufficio}.`,'ok')}
+ else if(st==='coda'){nuova();mostra(`Salvata. Verrà inviata automaticamente appena c’è connessione (${r.errore}). La trovi in “Le mie checklist”.`,'warn')}
+ else mostra(`L’ufficio non ha accettato l’invio: ${r.errore}. La checklist è salvata in “Le mie checklist”: puoi riprovare o inviarla con l’app di posta.`,'err');
+});
+
+// --- invio di ripiego con l'app di posta
+function fileDi(r){
+ const nome=`Checklist ${(r.cliente||'cliente').replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()} ${new Date(r.creato).toISOString().slice(0,10)}.json`;
+ return new File([JSON.stringify({formato:'checklist-offerte-v1',campi:r.campi},null,2)],nome,{type:'application/json'});
+}
+async function posta(r){
+ const f=fileDi(r),ogg=`Checklist offerta – ${r.cliente} – ${r.tipo}`;
+ const testo=`Checklist inviata da ${r.mittente?.nome||''}. Aprire l'allegato con il Generatore Offerte.`;
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:ogg,text:testo});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>{location.href=`mailto:${CFG.ufficio}?subject=${encodeURIComponent(ogg)}&body=${encodeURIComponent(testo+'\n\nAllegare il file scaricato: '+f.name)}`},400);
+}
+
+const fmt=t=>new Date(t).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const ETI={inviata:['Inviata','b-ok'],coda:['In attesa di invio','b-coda'],errore:['Non inviata','b-err']};
+function disegna(){
+ const daInviare=storico.filter(r=>r.stato!=='inviata').length;
+ $('cnt').hidden=!daInviare;$('cnt').textContent=daInviare;
+ $('lista').innerHTML=storico.length?storico.map(r=>{const[t,c]=ETI[r.stato]||ETI.coda;return `<article class="card" data-id="${esc(r.id)}">
+  <div><h3>${esc(r.cliente)}<span class="badge ${c}">${t}</span></h3>
+  <div class="meta">${esc(r.tipo)} · ${esc(r.servizio)}</div>
+  <div class="meta">${r.stato==='inviata'?'Inviata '+esc(fmt(r.inviato)):'Creata '+esc(fmt(r.creato))+(r.errore?' · '+esc(r.errore):'')}</div></div>
+  <div class="imp">${esc(euro(r.importo))}</div>
+  <div class="acts">
+   ${r.stato!=='inviata'?'<button class="btn sm pri" data-a="riprova" style="flex:none">Invia ora</button>':''}
+   <button class="btn sm" data-a="copia">Nuova da questa</button>
+   <button class="btn sm" data-a="posta">Invia con app di posta</button>
+   <button class="btn sm" data-a="elimina">Elimina</button>
+  </div></article>`}).join(''):'<div class="empty">Nessuna checklist ancora.</div>';
+}
+$('lista').addEventListener('click',async ev=>{
+ const bt=ev.target.closest('button[data-a]');if(!bt)return;
+ const id=bt.closest('.card').dataset.id,r=storico.find(x=>x.id===id);if(!r)return;
+ const a=bt.dataset.a;
+ if(a==='riprova'){bt.disabled=true;bt.textContent='Invio…';await prova(r)}
+ if(a==='copia'){scrivi(r.campi);$('data').value=oggi();$('da-copia').hidden=false;salvaBozza();location.hash='#nuova';scrollTo(0,0)}
+ if(a==='posta')posta(r);
+ if(a==='elimina'){if(bt.dataset.c!=='1'){bt.dataset.c='1';bt.textContent='Conferma eliminazione';setTimeout(()=>{if(bt.isConnected){bt.dataset.c='';bt.textContent='Elimina'}},4000);return}
+  storico=storico.filter(x=>x!==r);salvaStorico();disegna()}
+});
+
+// --- viste
+function vista(){const h=location.hash==='#storico'?'storico':'nuova';$('v-nuova').hidden=h!=='nuova';$('v-storico').hidden=h!=='storico';
+ for(const[k,el]of[['nuova',$('tab-nuova')],['storico',$('tab-storico')]])k===h?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current')}
+addEventListener('hashchange',vista);vista();disegna();svuotaCoda();
+
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
